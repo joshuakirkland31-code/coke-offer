@@ -1,0 +1,162 @@
+<!-- test -->
+<p>hi</p><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Coke offer (concept demo)</title>
+<style>
+:root{--red:#C8102E;--dark:#1E2126;--grey:#80858C;--line:#E7E3DE;--bg:#EDEDED;--card:#fff;--green:#07C160}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--dark);-webkit-font-smoothing:antialiased}
+.wrap{max-width:440px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:28px}
+.demo{background:#FFF4D6;color:#6B5200;font-size:11.5px;text-align:center;padding:6px 10px}
+.bar{background:#F7F7F7;border-bottom:1px solid #DCDCDC;padding:12px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:11px}
+.bar b{font-size:15px;display:block}.bar small{font-size:11.5px;color:var(--grey)}
+.follow{margin-left:auto;font-size:12px;color:var(--green);border:1px solid var(--green);border-radius:4px;padding:3px 8px}
+.hero{background:var(--red);color:#fff;margin:12px;border-radius:14px;padding:20px 18px;text-align:center;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero .zh{font-size:13px;opacity:.9}
+.hero h1{font-size:24px;margin:6px 0 4px}
+.hero p{font-size:13px;opacity:.9}
+.code{background:#fff;color:var(--red);border-radius:10px;margin:14px auto 4px;padding:10px;font-size:22px;font-weight:800;letter-spacing:3px;width:70%}
+.btn{display:block;width:100%;border:0;border-radius:8px;padding:12px;font-size:15px;font-weight:600;cursor:pointer;margin-top:12px}
+.btn.white{background:#fff;color:var(--red)}
+.btn.green{background:var(--green);color:#fff}
+.btn.done{background:rgba(255,255,255,.25);color:#fff}
+.card{background:var(--card);margin:12px;border-radius:12px;padding:16px}
+.h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.h b{font-size:16px}.h span{font-size:12px;color:var(--grey)}
+.zh{font-size:12px;color:var(--grey)}
+.coupon{border:1.5px dashed var(--red);border-radius:10px;display:flex;overflow:hidden}
+.coupon .l{background:var(--red);color:#fff;padding:14px 12px;text-align:center;min-width:92px}
+.coupon .l b{font-size:28px;display:block;line-height:1}
+.coupon .r{padding:12px;font-size:13px;line-height:1.45}
+.coupon .r b{font-size:14.5px}
+.stamps{display:flex;gap:10px;justify-content:space-between;margin:6px 0 10px}
+.stamp{flex:1;aspect-ratio:1;border-radius:50%;border:2px dashed #D3CEC8;display:grid;place-items:center;font-size:11px;color:var(--grey);text-align:center}
+.stamp.on{border:2px solid var(--red);background:var(--red);color:#fff;font-weight:700}
+.stamp.prize{border-color:var(--red);color:var(--red);font-weight:700}
+.note{font-size:12.5px;color:#555;line-height:1.5}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab{flex:1;text-align:center;padding:8px;border-radius:8px;background:#F3F1EE;font-size:13.5px;font-weight:600;cursor:pointer}
+.tab.on{background:var(--dark);color:#fff}
+.item{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.pic{width:64px;height:64px;border-radius:10px;display:grid;place-items:center;font-size:30px;flex:none}
+.item .t{flex:1}.item .t b{font-size:14.5px;display:block}
+.item .t p{font-size:12px;color:var(--grey);margin-top:2px;line-height:1.4}
+.price{margin-top:6px;font-size:13px}
+.price s{color:var(--grey);margin-right:6px}.item .t .price b{color:var(--red);font-size:15px;display:inline}
+.tag{display:inline-block;background:#FDECEE;color:var(--red);font-size:11px;font-weight:700;border-radius:4px;padding:2px 6px;margin-left:6px}
+.store{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.store:first-of-type{border-top:0}
+.pin{width:36px;height:36px;border-radius:50%;background:#FDECEE;color:var(--red);display:grid;place-items:center;font-size:17px;flex:none}
+.store .t{flex:1}.store .t b{font-size:14px;display:block}.store .t span{font-size:12px;color:var(--grey)}
+.km{font-size:13px;font-weight:700;color:var(--dark);text-align:right}
+.km a{display:block;font-size:12px;color:var(--green);font-weight:600;text-decoration:none;margin-top:2px}
+.steps{counter-reset:s;font-size:13px;line-height:1.5}
+.steps li{list-style:none;position:relative;padding-left:30px;margin:8px 0}
+.steps li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.foot{text-align:center;font-size:11px;color:var(--grey);padding:10px 20px;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:rgba(0,0,0,.78);color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1}
+.lang{margin-left:auto;display:flex;border:1px solid #CFCFCF;border-radius:16px;overflow:hidden;font-size:12.5px;font-weight:600}
+.lang span{padding:5px 11px;cursor:pointer;color:#555}
+.lang span.on{background:var(--dark);color:#fff}
+.hsub{font-size:13px;opacity:.9}
+.follow{border:0;color:var(--green)!important;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="demo" data-i="demo"></div>
+<div class="bar">
+<div class="avatar">Coke</div>
+<div><b>Coke 可乐 · Canada</b><small data-i="acct"></small></div>
+<div class="lang" id="lang"><span data-l="en" class="on">EN</span><span data-l="zh">中文</span></div>
+</div>
+<div class="hero">
+<div class="hsub" data-i="hsub"></div>
+<h1 data-i="htitle"></h1>
+<p data-i="hshow"></p>
+<div class="code">COKE-7K2Q</div>
+<p style="font-size:11.5px" data-i="hone"></p>
+<button class="btn white" id="redeem" data-i="redeem"></button>
+</div>
+<div class="card">
+<div class="h"><b data-i="cpn"></b><span class="follow" data-i="follow"></span></div>
+<div class="coupon">
+<div class="l"><b>20%</b><span data-i="off"></span></div>
+<div class="r"><b data-i="cpnb"></b><br><span data-i="cpns"></span></div>
+</div>
+<button class="btn green" id="card" data-i="card"></button>
+</div>
+<div class="card">
+<div class="h"><b data-i="stamp"></b><span data-i="stamps"></span></div>
+<div class="stamps">
+<div class="stamp on"><span class="wk" data-w="1"></span><br>✓</div>
+<div class="stamp"><span class="wk" data-w="2"></span></div>
+<div class="stamp"><span class="wk" data-w="3"></span></div>
+<div class="stamp prize"><span class="wk" data-w="4"></span><br><span data-i="free"></span></div>
+</div>
+<p class="note" data-i="snote"></p>
+</div>
+<div class="card">
+<div class="h"><b data-i="shop"></b><span data-i="shops"></span></div>
+<div class="tabs">
+<div class="tab on" data-t="meals" data-i="tmeal"></div>
+<div class="tab" data-t="coke" data-i="tcoke"></div>
+</div>
+<div id="meals">
+<div class="item"><div class="pic" style="background:#FDECEE">🍲</div><div class="t"><b data-i="m1"></b><p data-i="m1d"></p><div class="price"><span data-i="c12"></span> <s>$7.79</s><b>$6.23</b><span class="tag">−20%</span></div></div></div>
+<div class="item"><div class="pic" style="background:#FFF4E5">🥟</div><div class="t"><b data-i="m2"></b><p data-i="m2d"></p><div class="price"><span data-i="c12"></span> <s>$7.79</s><b>$6.23</b><span class="tag">−20%</span></div></div></div>
+<div class="item"><div class="pic" style="background:#EEF5EA">🍜</div><div class="t"><b data-i="m3"></b><p data-i="m3d"></p><div class="price"><span data-i="c12"></span> <s>$7.79</s><b>$6.23</b><span class="tag">−20%</span></div></div></div>
+</div>
+<div id="coke" style="display:none">
+<div class="item"><div class="pic" style="background:#FDECEE">🥤</div><div class="t"><b data-i="k1"></b><p data-i="k1d"></p><div class="price"><s>$7.79</s><b>$6.23</b><span class="tag">−20%</span></div></div></div>
+<div class="item"><div class="pic" style="background:#F1F1F1">🥤</div><div class="t"><b data-i="k2"></b><p data-i="k2d"></p><div class="price"><s>$7.79</s><b>$6.23</b><span class="tag">−20%</span></div></div></div>
+</div>
+<p class="note" style="margin-top:10px" data-i="pnote"></p>
+</div>
+<div class="card">
+<div class="h"><b data-i="near"></b></div>
+<div class="store"><div class="pin">📍</div><div class="t"><b data-i="g1"></b><span data-i="gs10"></span></div><div class="km">1.2 km<a href="#" class="dir" data-i="dir"></a></div></div>
+<div class="store"><div class="pin">📍</div><div class="t"><b data-i="g2"></b><span data-i="gs10"></span></div><div class="km">3.8 km<a href="#" class="dir" data-i="dir"></a></div></div>
+<div class="store"><div class="pin">📍</div><div class="t"><b data-i="g3"></b><span data-i="gs9"></span></div><div class="km">5.1 km<a href="#" class="dir" data-i="dir"></a></div></div>
+</div>
+<div class="card">
+<div class="h"><b data-i="how"></b></div>
+<ol class="steps"><li data-i="s1"></li><li data-i="s2"></li><li data-i="s3"></li></ol>
+</div>
+<div class="foot" data-i="foot"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const T = {"demo": ["Concept demo for a BU111 class case (Chain &amp; Company). Not a real offer.", "BU111课程案例概念演示（Chain &amp; Company），非真实活动。"], "acct": ["Official account (demo)", "官方账号（演示）"], "follow": ["✓ Following", "✓ 已关注"], "hsub": ["Welcome! Your free Coke has arrived", "欢迎！您的免费可乐已到账"], "htitle": ["Your free Coke is ready 🥤", "免费可乐已就绪 🥤"], "hshow": ["Show this screen to your server", "请向服务员出示此页面"], "hone": ["One free Coke per WeChat account", "每个微信账号限领一瓶"], "redeem": ["Server: tap to redeem", "服务员：点击核销"], "redeemed": ["Redeemed ✓ Enjoy your Coke", "已核销 ✓ 请享用"], "cpn": ["Your coupon", "我的优惠券"], "off": ["OFF", "折扣"], "cpnb": ["20% off any Coke case at partner grocers", "合作超市可口可乐整箱八折"], "cpns": ["Valid 16 weeks · scan at checkout", "16周内有效 · 结账时扫码"], "card": ["Add to WeChat Card Pack", "添加到微信卡包"], "added": ["Added to Card Pack ✓", "已添加到卡包 ✓"], "saved": ["Coupon saved", "优惠券已保存"], "stamp": ["Stamp card", "集章卡"], "stamps": ["4 weeks in a row = free case", "连续4周 · 免费一箱"], "wk": ["Wk", "第"], "free": ["FREE<br>case", "免费<br>一箱"], "snote": ["Your free Coke today counts as your <b>first stamp</b>. Buy a Coke case 4 weeks in a row and the next case is free.", "今天的免费可乐算作您的<b>第一个印章</b>。连续4周购买可口可乐整箱，下一箱免费。"], "shop": ["Shop with your coupon", "用券购物"], "shops": ["20% already applied", "已减20%"], "tmeal": ["Meal kits", "套餐"], "tcoke": ["Coke on its own", "单买可乐"], "m1": ["Hotpot night for 4", "四人火锅之夜"], "m1d": ["Soup base, sliced beef, tofu, greens + Coke 12-pack", "火锅底料、肥牛片、豆腐、青菜 + 可乐12罐装"], "m2": ["Dumpling night", "饺子之夜"], "m2d": ["Frozen dumplings, dipping sauce + Coke 12-pack", "速冻饺子、蘸料 + 可乐12罐装"], "m3": ["Late-night noodles", "深夜泡面"], "m3d": ["Instant noodles 5-pack, eggs + Coke 12-pack", "方便面5连包、鸡蛋 + 可乐12罐装"], "c12": ["Coke 12-pack", "可乐12罐装"], "k1": ["Coca-Cola 12 × 355 mL cans", "可口可乐 12 × 355毫升罐装"], "k1d": ["Classic", "经典原味"], "k2": ["Coke Zero 12 × 355 mL cans", "零度可乐 12 × 355毫升罐装"], "k2d": ["Zero sugar", "零糖"], "pnote": ["Prices are examples. Coupon applies to the Coke in each kit.", "价格仅为示例。优惠适用于套餐中的可乐。"], "near": ["Partner grocers near you", "附近合作超市"], "g1": ["Partner grocer · Markham", "合作超市 · 万锦"], "g2": ["Partner grocer · Richmond Hill", "合作超市 · 列治文山"], "g3": ["Partner grocer · Scarborough", "合作超市 · 士嘉堡"], "gs10": ["Asian supermarket · open until 10 pm", "亚洲超市 · 营业至晚上10点"], "gs9": ["Asian supermarket · open until 9 pm", "亚洲超市 · 营业至晚上9点"], "dir": ["Directions", "导航"], "maps": ["Demo: opens maps", "演示：打开地图"], "how": ["How it works", "活动规则"], "s1": ["Scan the QR at a partner restaurant: free Coke with your meal", "在合作餐厅扫码：用餐免费送可乐"], "s2": ["Use your 20% coupon on Coke at a partner grocer", "在合作超市使用八折可乐优惠券"], "s3": ["Buy Coke 4 weeks in a row: your next case is free", "连续4周购买可乐：下一箱免费"], "foot": ["Concept mockup made for a university case competition. Store names, prices and codes are illustrative.", "大学案例比赛概念演示。店名、价格和券码均为示例。"]};
+let lang = "en", redeemed = false, added = false;
+const L = (k) => T[k][lang === "en" ? 0 : 1];
+function render() {
+document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+document.querySelectorAll("[data-i]").forEach(e => e.innerHTML = L(e.dataset.i));
+document.querySelectorAll(".wk").forEach(e => e.textContent = lang === "en" ? "Wk " + e.dataset.w : "第" + e.dataset.w + "周");
+if (redeemed) document.getElementById("redeem").innerHTML = L("redeemed");
+if (added) document.getElementById("card").innerHTML = L("added");
+document.querySelectorAll("#lang span").forEach(s => s.classList.toggle("on", s.dataset.l === lang));
+}
+const toast = (m) => { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1600); };
+document.querySelectorAll("#lang span").forEach(s => s.onclick = () => { lang = s.dataset.l; render(); });
+const r = document.getElementById("redeem");
+r.onclick = () => { redeemed = true; r.className = "btn done"; r.disabled = true; render(); };
+document.getElementById("card").onclick = () => { added = true; render(); toast(L("saved")); };
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+document.querySelectorAll(".tab").forEach(x => x.classList.remove("on")); t.classList.add("on");
+document.getElementById("meals").style.display = t.dataset.t === "meals" ? "" : "none";
+document.getElementById("coke").style.display = t.dataset.t === "coke" ? "" : "none";
+});
+document.querySelectorAll(".dir").forEach(a => a.onclick = (e) => { e.preventDefault(); toast(L("maps")); });
+render();
+</script>
+</body>
+</html>
